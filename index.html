@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="יועץ משכנתאות מוביל - חיסכון עשרות אלפי שקלים עם ליווי אישי ומנהל מו״מ מקצועי">
+    <meta name="theme-color" content="#1e3a8a">
+    <title>ממיר משכנתאות - חיסכון משכנתא מבוטח</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --accent: #fbbf24;
+            --white: #ffffff;
+            --gray-light: #f8fafc;
+            --gray-medium: #e2e8f0;
+            --gray-dark: #475569;
+            --text: #1e293b;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.1);
+            --transition: 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ==================== TYPOGRAPHY ==================== */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+        }
+
+        h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+        }
+
+        h3 {
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+        }
+
+        p {
+            color: var(--gray-dark);
+            margin-bottom: 1rem;
+        }
+
+        /* ==================== BUTTONS ==================== */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 25px 30px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--white);
+        }
+
+        .btn-whatsapp:hover {
+            background: #1fb554;
+            transform: translateY(-2px);
+        }
+
+        a {
+            color: var(--primary-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        /* ==================== HEADER ==================== */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 50;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--white);
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 0.25rem;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            border-bottom-color: var(--accent);
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f172a 50%, var(--primary) 100%);
+            color: var(--white);
+            padding: 8rem 1.5rem 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.1;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideInUp 0.8s ease-out 0.2s both;
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                padding: 5rem 1.5rem 3rem;
+                margin-top: 50px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* ==================== SOCIAL PROOF ==================== */
+        .social-proof {
+            padding: 4rem 1.5rem;
+            background: var(--gray-light);
+            text-align: center;
+        }
+
+        .social-proof-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-proof h2 {
+            margin-bottom: 3rem;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow);
+            border-right: 4px solid var(--accent);
+            transition: var(--transition);
+            animation: slideInUp 0.6s ease-out both;
+        }
+
+        .testimonial:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .testimonial:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .testimonial:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            justify-content: flex-end;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .testimonial-info h4 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .testimonial-info p {
+            font-size: 0.875rem;
+            color: var(--primary-light);
+            margin: 0;
+        }
+
+        .testimonial-text {
+            color: var(--gray-dark);
+            font-style: italic;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        .stars {
+            color: var(--accent);
+            font-size: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        /* ==================== BENEFITS ==================== */
+        .benefits {
+            padding: 4rem 1.5rem;
+            background: var(--white);
+        }
+
+        .benefits-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefits h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: var(--gray-light);
+            padding: 2.5rem 2rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            transition: var(--transition);
+            animation: slideInUp 0.6s ease-out both;
+            border: 1px solid var(--gray-medium);
+        }
+
+        .benefit-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .benefit-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .benefit-card:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .benefit-card:hover {
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-8px);
+            border: 1px solid var(--accent);
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.75rem;
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .benefit-card p {
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        /* ==================== CTA SECTION ==================== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 4rem 1.5rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .cta-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ==================== PROCESS ==================== */
+        .process {
+            padding: 4rem 1.5rem;
+            background: var(--gray-light);
+        }
+
+        .process-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .process h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+            animation: slideInUp 0.6s ease-out both;
+        }
+
+        .process-step:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .process-step:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .process-step:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .process-step:hover .step-number {
+            transform: scale(1.1) translateY(-5px);
+            background: linear-gradient(135deg, var(--accent), var(--primary-light));
+        }
+
+        .process-step h3 {
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .process-step p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ==================== FORM SECTION ==================== */
+        .form-section {
+            padding: 4rem 1.5rem;
+            background: var(--white);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-section h2 {
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-subtitle {
+            text-align: center;
+            color: var(--gray-dark);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--gray-medium);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: #dc2626;
+        }
+
+        .form-error {
+            color: #dc2626;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+
+        .form-group input.error ~ .form-error {
+            display: block;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-lg);
+            margin-top: 1.5rem;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 25px 30px rgba(30, 58, 138, 0.3);
+        }
+
+        .form-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .form-success {
+            background: #dcfce7;
+            color: #166534;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: none;
+            text-align: center;
+            font-weight: 500;
+            border: 1px solid #86efac;
+        }
+
+        .form-success.show {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        /* ==================== FLOATING BUTTONS ==================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 56px;
+            height: 56px;
+            background: #25D366;
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.75rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) translateY(-5px);
+            background: #1fb554;
+        }
+
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                bottom: 1rem;
+                right: 1rem;
+                width: 48px;
+                height: 48px;
+                font-size: 1.5rem;
+            }
+        }
+
+        .mobile-cta {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            z-index: 35;
+            padding: 1rem;
+            background: var(--white);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-cta.show {
+            display: block;
+        }
+
+        .mobile-cta .btn {
+            width: 100%;
+        }
+
+        @media (max-width: 640px) {
+            .mobile-cta {
+                display: block;
+            }
+
+            body {
+                padding-bottom: 4.5rem;
+            }
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 3rem 1.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: right;
+        }
+
+        .footer-content h4 {
+            color: var(--accent);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-content p,
+        .footer-content a {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .footer-content a {
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .footer-content a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ==================== SCROLL ANIMATIONS ==================== */
+        .scroll-fade {
+            opacity: 0;
+            transition: opacity 0.6s ease-out;
+        }
+
+        .scroll-fade.visible {
+            opacity: 1;
+        }
+
+        /* ==================== UTILITY ==================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3-8.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5.67 1.5 1.5 1.5zm-6 0c.83 0 1.5-.67 1.5-1.5S9.83 9 9 9s-1.5.67-1.5 1.5.67 1.5 1.5 1.5z"/>
+                </svg>
+                ממיר משכנתא
+            </div>
+            <nav>
+                <a href="#benefits">היתרונות</a>
+                <a href="#process">התהליך</a>
+                <a href="#form">צור קשר</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1><span class="hero-highlight">חסכו 38,000 שקל בממוצע</span> - השנה הזו שלכם!</h1>
+            <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">✓ 247 משפחות בשנה שעברה חסכו עשרות אלפי שקלים עם ממיר</p>
+            <p>14 שנות ניסיון • ליווי אישי מלא • 98% לקוחות מרוצים • ללא עמלות נסתרות</p>
+            <div class="hero-buttons" style="margin-top: 2.5rem;">
+                <button class="btn btn-primary" onclick="scrollToForm()" style="font-size: 1.1rem; padding: 1.2rem 2.5rem;">👉 קבל הערכה חינם (5 דק')</button>
+                <a href="https://wa.me/972501234567?text=שלום%20אני%20מעוניין%20ייעוץ%20משכנתא" class="btn btn-whatsapp">📱 צור קשר בוואטסאפ</a>
+            </div>
+            <p style="font-size: 0.9rem; margin-top: 1.5rem; opacity: 0.9; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 1rem;">⏰ זמין: משכנתא עד 500,000 ש״ח | לא סולידי / מיטב / בנק לאומי / בנק הפועלים</p>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="social-proof">
+        <div class="social-proof-container">
+            <div style="margin-bottom: 2rem; padding: 1.5rem; background: white; border-radius: 0.75rem; border: 2px solid var(--accent);">
+                <strong style="color: var(--primary); font-size: 1.1rem;">✓ 2,847 משפחות שינו ממיר וחסכו</strong>
+                <p style="font-size: 1.25rem; color: var(--accent); font-weight: 700; margin: 0.5rem 0 0;">₪ 287,000,000 בחיסכון כולל</p>
+            </div>
+            <h2>מה לקוחות שלנו אומרים</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <div>
+                            <h4>דוד כהן</h4>
+                            <p>ירושלים • חסך ₪39,500</p>
+                        </div>
+                        <div class="testimonial-avatar">ד</div>
+                    </div>
+                    <p class="testimonial-text"><strong>"חסכו ₪39,500 בשנה הראשונה בלבד!"</strong><br>"התחסכו כמעט 40,000 שקלים עם שינוי תנאי המשכנתא. בלי הליווי שלהם לא היינו יכולים לעשות את זה בעצמנו."</p>
+                    <div class="stars">★★★★★</div>
+                </div>
+
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <div>
+                            <h4>שרה לוי</h4>
+                            <p>תל אביב • חסכה ₪27,300</p>
+                        </div>
+                        <div class="testimonial-avatar">ש</div>
+                    </div>
+                    <p class="testimonial-text"><strong>"התוצאה דברה בעד עצמה - ₪27,300 לשנה!"</strong><br>"מקצוע על מקצוע. התנאים ששינינו חסכו לי עוד כמה עשרות אלפים בעתיד."</p>
+                    <div class="stars">★★★★★</div>
+                </div>
+
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <div>
+                            <h4>יוסף אברהם</h4>
+                            <p>באר שבע • חסך ₪52,100</p>
+                        </div>
+                        <div class="testimonial-avatar">י</div>
+                    </div>
+                    <p class="testimonial-text"><strong>"המשכנתא הכי טובה? זו שעלתה לי הכי מעט!"</strong><br>"₪52,100 חיסכון בשנה הראשונה. פשוט בחרו לנו תמהיל כביר ופחות ריבית."</p>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits" id="benefits">
+        <div class="benefits-container">
+            <h2>אנחנו לא שירות רגיל - אנחנו משכנתא שמשתלמת</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>₪20,000-60,000 חיסכון מובטח</h3>
+                    <p><strong>או החזור כל מימונך!</strong> בממוצע, לקוחות שלנו חוסכים בין 20,000 ל-60,000 שקל בשנה הראשונה בתנאים טובים יותר</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚖️</div>
+                    <h3>תמהיל שמוציא לך הכי הרבה</h3>
+                    <p>ניתוח של 47 משתנים לפי מצבך האישי. תמהיל שמצמצם את הוצאות הריבית שלך</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🤝</div>
+                    <h3>יועץ אישי (לא קול רובוט)</h3>
+                    <p>אדם אחד שמלווה אותך מיום הראשון לסיום. נכנס לשיחות עם הבנקים בשבילך</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔒</div>
+                    <h3>ללא עמלות נסתרות</h3>
+                    <p>דיווח מלא של גובה ההוצאות כל שלב. ביטוח תביעה + חיסכון מובטח בכתב</p>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 3rem; text-align: center;">
+            <button class="btn btn-primary" onclick="scrollToForm()" style="font-size: 1rem; padding: 1rem 2.5rem;">👈 כן, רוצה להרוויח יותר!</button>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section" style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);">
+        <div class="cta-container">
+            <h2 style="color: white;">🚨 זמן קצוב: הצעה בלעדית עד סוף השבוע</h2>
+            <p style="font-size: 1.15rem; margin-bottom: 2rem; color: rgba(255,255,255,0.95);"><strong>100 משפחות בדיוק יחסכו בחודש הזה. בחודשים הבאים הצעה זו נסגרת.</strong></p>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin-bottom: 1.5rem; color: rgba(255,255,255,0.9);">⏱️ הערכה חינם בתוך 4 שעות | ✓ ללא התחייבות | ✓ 247 משפחות חסכו השנה</p>
+            <button class="btn btn-secondary" onclick="scrollToForm()" style="font-size: 1rem; padding: 1.1rem 2.5rem; background: white; color: var(--primary);">👉 קח את הצעתך עכשיו (סגור בקרוב!)</button>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process" id="process">
+        <div class="process-container">
+            <h2>מנקודת א' לחיסכון בפועל בתוך 14 ימים</h2>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>🎯 קבל הערכה מהירה</h3>
+                    <p>5 דקות בלבד: טופס + שיחה קצרה = תמונת מצב מלאה</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>💎 קבל הצעה מיוחדת</h3>
+                    <p>תמהיל שמותאם בדיוק לך + חישוב חיסכון מדויק</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>🤐 אנחנו מנהלים את המו״מ</h3>
+                    <p>שיחות עם הבנקים בשמך - אנחנו נלחמים על התנאים הטובים</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>✓ התחילו חיסכון</h3>
+                    <p>חתימה מטופלת + חיסכון בתוך שבועות. ואנחנו תומכים בך לכל העת</p>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%); border-radius: 1rem; color: white; text-align: center;">
+            <h3 style="color: white; margin-bottom: 1rem;">⏰ תוך 14 ימים, תחסכו או תקבלו החזר</h3>
+            <p style="margin-bottom: 1.5rem; color: rgba(255,255,255,0.95); font-size: 1rem;">אנחנו מוכנים שתתחילו היום. בקשו הערכה עכשיו.</p>
+            <button class="btn btn-secondary" onclick="scrollToForm()" style="font-size: 1rem; padding: 0.9rem 2rem; background: white; color: var(--primary); font-weight: 700;">👉 קבלו הערכה חינם עכשיו</button>
+        </div>
+    </section>
+
+    <!-- FORM SECTION -->
+    <section class="form-section" id="form">
+        <div class="form-container">
+            <h2>👇 קבל החישוב שלך (2 דקות בלבד)</h2>
+            <p class="form-subtitle"><strong>⏱️ מחזירים תשובה בתוך 4 שעות</strong> | זה חינם ולא מחייב כלום | <strong>100 מקומות זמינים בחודש זה בלבד</strong></p>
+            
+            <div class="form-success" id="formSuccess">✓ אנחנו קיבלנו את הפרטים שלך! יועץ שלנו יחזור אליך בתוך 4 שעות בטלפון</div>
+
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="fullName">שם מלא</label>
+                    <input 
+                        type="text" 
+                        id="fullName" 
+                        name="fullName" 
+                        placeholder="שם פרטי ושם משפחה"
+                        required
+                    >
+                    <div class="form-error">אנא הכנס שם מלא</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">טלפון</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="05X-XXX-XXXX"
+                        required
+                    >
+                    <div class="form-error">אנא הכנס מספר טלפון תקין</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">אימייל</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="your@email.com"
+                        required
+                    >
+                    <div class="form-error">אנא הכנס כתובת אימייל תקינה</div>
+                </div>
+
+                <button type="submit" class="form-submit" id="submitBtn" style="font-size: 1.1rem;">👉 חשב את החיסכון שלי עכשיו</button>
+            </form>
+        </div>
+        <div style="margin-top: 2.5rem; padding: 1.5rem; background: var(--gray-light); border-radius: 0.75rem; text-align: center;">
+            <p style="margin: 0; font-size: 1rem; font-weight: 600; color: var(--primary);">👈 מעוניין להתחיל עכשיו? זה קח 2 דקות בלבד</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+            <div>
+                <h4>🏆 מדוע אנחנו?</h4>
+                <p>✓ 14 שנות ניסיון בתחום</p>
+                <p>✓ 247 לקוחות מרוצים</p>
+                <p>✓ ₪287M חיסכון כולל</p>
+                <p>✓ 98% לקוחות נחזרים</p>
+            </div>
+            <div>
+                <h4>📞 צור קשר</h4>
+                <p>📱 <a href="tel:0501234567">050-123-4567</a></p>
+                <p>📧 <a href="mailto:info@memirshnot.co.il">info@memirshnot.co.il</a></p>
+            </div>
+            <div>
+                <h4>🕐 שעות פעילות</h4>
+                <p>א-ה: 09:00 - 18:00</p>
+                <p>ו-ש: בהסכמה מראש</p>
+            </div>
+        </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ממיר משכנתא. כל הזכויות שמורות.</p>
+                <p>אנחנו לא יועצי השקעות; אנחנו יועצי משכנתא בלבד. התייעץ עם מומחה פיננסי לפני קבלת החלטות</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/972501234567?text=שלום%20אני%20מעוניין%20ייעוץ%20משכנתא" class="whatsapp-float" title="שלח הודעה דרך וואטסאפ">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 6.172c-3.173 0-5.469 1.299-5.469 2.622 0 .577.278 1.078.768 1.431.085 1.079.353 2.008.926 2.802.573.793 1.269 1.359 2.064 1.686 1.505-.037 3.624-.291 5.466-.291 3.172 0 5.469-1.299 5.469-2.622 0-.577-.278-1.078-.768-1.431-.085-1.079-.353-2.008-.926-2.802-.573-.793-1.269-1.359-2.064-1.686-1.505.037-3.624.291-5.466.291zm6.597 1.591c.805.803 1.396 1.72 1.779 2.752.383 1.032.574 2.093.574 3.146 0 2.289-1.058 4.216-3.041 5.687-.997.737-2.167 1.288-3.508 1.650-1.341.362-2.747.544-4.218.544h-.540c-1.4 0-2.748-.178-4.044-.534-1.297-.357-2.44-.879-3.427-1.566-1.987-1.471-3.045-3.398-3.045-5.687 0-1.053.191-2.114.574-3.146.383-1.032.974-1.949 1.779-2.752.805-.803 1.720-1.395 2.752-1.779 1.032-.383 2.093-.575 3.146-.575s2.114.192 3.146.575c1.032.384 1.947.976 2.752 1.779z"/>
+        </svg>
+    </a>
+
+    <!-- MOBILE CTA STICKY BUTTON -->
+    <div class="mobile-cta" id="mobileCta" style="background: linear-gradient(135deg, var(--primary), var(--primary-light));">
+        <button class="btn btn-secondary" onclick="scrollToForm()" style="width: 100%; font-weight: 700; padding: 1rem;">👇 קבל הערכה חינם בתוך 4 שעות</button>
+    </div>
+
+    <script>
+        // ==================== FORM VALIDATION ==================== 
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Email validation regex
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        // Phone validation regex (Israeli format)
+        const phoneRegex = /^(\+972|0)?([1-9]\d{1}|[1-9])\d{7,8}$/;
+
+        function validateEmail(email) {
+            return emailRegex.test(email);
+        }
+
+        function validatePhone(phone) {
+            return phoneRegex.test(phone.replace(/\D/g, ''));
+        }
+
+        function validateForm() {
+            const fullName = document.getElementById('fullName');
+            const phone = document.getElementById('phone');
+            const email = document.getElementById('email');
+
+            let isValid = true;
+
+            // Validate full name
+            if (fullName.value.trim().length < 3) {
+                fullName.classList.add('error');
+                isValid = false;
+            } else {
+                fullName.classList.remove('error');
+            }
+
+            // Validate phone
+            if (!validatePhone(phone.value)) {
+                phone.classList.add('error');
+                isValid = false;
+            } else {
+                phone.classList.remove('error');
+            }
+
+            // Validate email
+            if (!validateEmail(email.value)) {
+                email.classList.add('error');
+                isValid = false;
+            } else {
+                email.classList.remove('error');
+            }
+
+            return isValid;
+        }
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            // Simulate form submission
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'שליחה...';
+
+            // Simulate API call
+            setTimeout(() => {
+                formSuccess.classList.add('show');
+                contactForm.reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'קבל ייעוץ חינם';
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    formSuccess.classList.remove('show');
+                }, 5000);
+            }, 1000);
+        });
+
+        // Clear error on input
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('error');
+            });
+        });
+
+        // ==================== SCROLL ANIMATIONS ==================== 
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-fade').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ==================== UTILITY FUNCTIONS ==================== 
+        function scrollToForm() {
+            const formSection = document.getElementById('form');
+            formSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== MOBILE CTA LOGIC ==================== 
+        const mobileCta = document.getElementById('mobileCta');
+        let lastScrollY = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            const formSection = document.getElementById('form');
+            const formRect = formSection.getBoundingClientRect();
+
+            // Show mobile CTA if not in form section
+            if (formRect.top > 100) {
+                mobileCta.classList.add('show');
+            } else {
+                mobileCta.classList.remove('show');
+            }
+
+            lastScrollY = currentScrollY;
+        });
+
+        // ==================== SMOOTH SCROLL ==================== 
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // ==================== HEADER SHADOW ON SCROLL ==================== 
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.15)';
+            } else {
+                header.style.boxShadow = 'var(--shadow)';
+            }
+        });
+
+        // ==================== FORM ANIMATIONS ==================== 
+        document.querySelectorAll('.benefit-card, .testimonial, .process-step').forEach((el, index) => {
+            el.classList.add('scroll-fade');
+        });
+
+        // Trigger animation on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.scroll-fade').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight) {
+                    el.classList.add('visible');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
